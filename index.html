@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>정현이는 공주가 맞다 -</title>
+
+<meta property="og:title" content="정현이는 공주가 맞다" />
+<meta property="og:type" content="website" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; }
+button { -webkit-appearance: none; appearance: none; font: inherit; }
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #89CFF0 0%, #5B9BD5 40%, #A7D8F0 100%);
+  font-family: 'Gaegu', cursive, system-ui, sans-serif;
+  transition: background 0.6s ease;
+}
+
+/* 배경 반짝이 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 10% 20%, rgba(255,255,255,0.5) 50%, transparent 50%),
+    radial-gradient(1px 1px at 30% 60%, rgba(255,255,255,0.4) 50%, transparent 50%),
+    radial-gradient(1.5px 1.5px at 55% 15%, rgba(255,255,255,0.5) 50%, transparent 50%),
+    radial-gradient(1px 1px at 70% 45%, rgba(255,255,255,0.3) 50%, transparent 50%),
+    radial-gradient(2px 2px at 85% 75%, rgba(255,255,255,0.4) 50%, transparent 50%),
+    radial-gradient(1px 1px at 45% 80%, rgba(255,255,255,0.3) 50%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  0% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.card {
+  width: 100%;
+  max-width: 400px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 24px;
+  padding: 40px 32px 36px;
+  text-align: center;
+  box-shadow:
+    0 8px 32px rgba(91, 155, 213, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.06);
+  position: relative;
+  z-index: 10;
+  animation: cardIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardIn {
+  0% { opacity: 0; transform: translateY(30px) scale(0.95); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.emoji-top {
+  font-size: 48px;
+  margin-bottom: 16px;
+  display: block;
+  animation: bounce 2s ease-in-out infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+h1 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.7;
+  margin: 0 0 28px;
+  color: #2c3e50;
+  word-break: keep-all;
+}
+
+.btn-container {
+  position: relative;
+  width: 280px;
+  height: 60px;
+  margin: 0 auto;
+  touch-action: manipulation;
+}
+
+.btn {
+  position: absolute;
+  top: 0;
+  width: 124px;
+  height: 50px;
+  border: none;
+  border-radius: 25px;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  z-index: 20;
+  pointer-events: auto;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  letter-spacing: 0.5px;
+}
+
+.btn:active { transform: scale(0.96); }
+
+.yes {
+  left: 0;
+  background: linear-gradient(135deg, #5B9BD5, #3A7BD5);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(58, 123, 213, 0.35);
+}
+.yes:hover {
+  box-shadow: 0 6px 20px rgba(58, 123, 213, 0.45);
+  transform: translateY(-1px);
+}
+
+.no {
+  left: 156px;
+  background: #e0e6ed;
+  color: #555;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.result {
+  margin-top: 20px;
+  font-size: 22px;
+  font-weight: 700;
+  color: #3A7BD5;
+  display: none;
+  animation: resultIn 0.5s ease both;
+}
+
+@keyframes resultIn {
+  0% { opacity: 0; transform: scale(0.8); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+.star {
+  position: fixed;
+  pointer-events: none;
+  font-size: 24px;
+  animation: floatUp 2.5s ease-out forwards;
+  z-index: 5;
+}
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+  50% { opacity: 1; }
+  100% { transform: translateY(-350px) rotate(180deg) scale(0.5); opacity: 0; }
+}
+
+body.accepted {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #89CFF0 100%);
+}
+</style>
+</head>
+
+<body>
+  <div class="card">
+    <span class="emoji-top">💌</span>
+    <h1 id="question">
+      <!-- JS에서 자동으로 채워집니다 -->
+    </h1>
+
+    <div class="btn-container" id="btnArea">
+      <button class="btn yes" id="yesBtn" type="button">Yes</button>
+      <button class="btn no" id="noBtn" type="button">No</button>
+    </div>
+
+    <div class="result" id="result">
+      <!-- JS에서 자동으로 채워집니다 -->
+    </div>
+  </div>
+
+<script>
+(function () {
+
+  /* ✏️ 여기에 질문-답변 세트를 추가/수정하세요! */
+  const QA_LIST = [
+    { question: "정현이는 공주가 맞다", answer: "⭐ 맞아요 ! 정현이는 공주고 공주는 정현이에요 >< ⭐" },
+    { question: "정현이는 병민을 무지 사랑한다", answer: "⭐ 알고 있었지만 부끄럽네요 ... ⭐" },
+    { question: "정현이는 세상에서 무.진.장.귀.엽.다.", answer: "⭐ 귀여움으로 싸우면 정현이가 세계 통일이죠 ! ⭐" },
+    { question: "정현이는 병민이가 보고 싶다", answer: "⭐ 지금 출발해 ? ⭐" },
+    { question: "정현이는 폐인이다", answer: "⭐ 나를 항상 취하게 만드는 샴.페.인. ⭐" },
+    { question: "사실 나는 정현이가 린스를 할 필요 없다고 생각한다 .", answer: "⭐ 정현이는 이미 '프린스'니까 ! ⭐" },
+
+    // { question: "이런 식으로 계속 추가할 수 있어요", answer: "⭐ 답변도 함께! ⭐" },
+  ];
+
+  /* 랜덤 선택 후 화면에 적용 */
+  const pick = QA_LIST[Math.floor(Math.random() * QA_LIST.length)];
+  document.getElementById("question").innerHTML = pick.question;
+  document.getElementById("result").textContent = pick.answer;
+
+  const yesBtn  = document.getElementById("yesBtn");
+  const noBtn   = document.getElementById("noBtn");
+  const btnArea = document.getElementById("btnArea");
+  const result  = document.getElementById("result");
+
+  if (!yesBtn || !noBtn || !btnArea) return;
+
+  yesBtn.addEventListener("click", () => {
+    document.body.classList.add("accepted");
+    if (result) result.style.display = "block";
+    createStars();
+  });
+
+  function createStars() {
+    const emojis = ["⭐", "🌟", "✨"];
+    for (let i = 0; i < 25; i++) {
+      const s = document.createElement("div");
+      s.className = "star";
+      s.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      s.style.left = Math.random() * window.innerWidth + "px";
+      s.style.top = window.innerHeight + "px";
+      s.style.fontSize = (18 + Math.random() * 16) + "px";
+      s.style.animationDelay = (Math.random() * 0.8) + "s";
+      document.body.appendChild(s);
+      setTimeout(() => s.remove(), 3300);
+    }
+  }
+
+  let escaped = false;
+
+  /* 접속할 때마다 랜덤으로 모드 선택 */
+  const MODE = Math.random() < 0.5 ? "teleport" : "magnet";
+
+  function escapeToBody() {
+    if (!escaped) {
+      escaped = true;
+      document.body.appendChild(noBtn);
+      noBtn.style.position = "fixed";
+      noBtn.style.zIndex = "9999";
+      if (MODE === "magnet") noBtn.style.transition = "left 0.25s ease-out, top 0.25s ease-out";
+    }
+  }
+
+  /* ── 모드 1: 랜덤 순간이동 ── */
+  function teleport() {
+    escapeToBody();
+    const w = noBtn.offsetWidth || 124;
+    const h = noBtn.offsetHeight || 50;
+    const pad = 12;
+    noBtn.style.transition = "none";
+    noBtn.style.left = Math.max(pad, Math.random() * (window.innerWidth - w - pad)) + "px";
+    noBtn.style.top  = Math.max(pad, Math.random() * (window.innerHeight - h - pad)) + "px";
+  }
+
+  /* ── 모드 2: 자석 반발 (N극-N극) ── */
+  function magnetRepel(mouseX, mouseY) {
+    escapeToBody();
+    const rect = noBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+
+    /* 마우스 → 버튼 방향 벡터 */
+    let dx = cx - mouseX;
+    let dy = cy - mouseY;
+    const dist = Math.hypot(dx, dy) || 1;
+
+    /* 가까울수록 세게 밀림 */
+    const force = Math.max(120, 300 - dist * 1.5);
+    dx = (dx / dist) * force;
+    dy = (dy / dist) * force;
+
+    const w = noBtn.offsetWidth || 124;
+    const h = noBtn.offsetHeight || 50;
+    const pad = 12;
+    let newX = cx + dx - w / 2;
+    let newY = cy + dy - h / 2;
+
+    /* 화면 밖으로 안 나가게 */
+    newX = Math.max(pad, Math.min(newX, window.innerWidth - w - pad));
+    newY = Math.max(pad, Math.min(newY, window.innerHeight - h - pad));
+
+    noBtn.style.transition = "left 0.25s ease-out, top 0.25s ease-out";
+    noBtn.style.left = newX + "px";
+    noBtn.style.top  = newY + "px";
+  }
+
+  /* ── 공통: 근접 감지 (PC) ── */
+  const PROXIMITY = 80;
+  document.addEventListener("mousemove", (e) => {
+    const rect = noBtn.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+    if (dist < PROXIMITY) {
+      if (MODE === "teleport") teleport();
+      else magnetRepel(e.clientX, e.clientY);
+    }
+  });
+
+  noBtn.addEventListener("mouseenter", () => {
+    if (MODE === "teleport") teleport();
+  });
+
+  noBtn.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    const t = e.touches[0];
+    if (MODE === "teleport") teleport();
+    else magnetRepel(t.clientX, t.clientY);
+  }, { passive: false });
+
+  noBtn.addEventListener("click", (e) => {
+    e.preventDefault();
+    if (MODE === "teleport") teleport();
+    else magnetRepel(e.clientX, e.clientY);
+  });
+})();
+</script>
+</body>
+</html>
